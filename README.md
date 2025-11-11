@@ -1,0 +1,47 @@
+# 🧮 CORBA Calc TP — ENISo
+
+This project demonstrates a simple CORBA (Common Object Request Broker Architecture) application written in **Java**.  
+It implements a distributed calculator service (`Calc`) using **IDL** and **Java ORB**.
+
+---
+
+## 📁 Project Structure
+├── calc.idl # IDL file describing the CORBA interface
+├── src/
+│ ├── CalcImpl.java # Implementation of the Calc servant (extends CalcPOA)
+│ ├── Serveur.java # ORB & POA initialization, registers Calc under "MyCalc"
+│ ├── Client.java # Client connecting to the server and invoking operations
+│ ├── ServeurDeNom.java # Helper for starting the naming service (orbd)
+│ └── eniso/ # Auto-generated classes from IDL (via idlj)
+└── README.md
+
+
+---
+
+## ⚙️ Prerequisites
+
+- **Java ORB** (Java 8 or older JDKs include CORBA tools)
+- `idlj` and `orbd` available in your system PATH
+- Any Java IDE or editor (VS Code, IntelliJ, etc.)
+
+If using newer Java versions (11+), install a third-party ORB such as:
+- [JacORB](http://www.jacorb.org/)
+- [OpenORB](https://sourceforge.net/projects/openorb/)
+
+---
+
+## 🚀 Quick Setup (Windows PowerShell)
+
+### 1️⃣ Generate Java stubs from IDL
+
+```powershell
+cd "${PWD}"
+idlj -fall calc.idl -d src
+
+
+cd src
+javac -d . *.java eniso/*.java
+
+
+java ServeurDeNom
+```
